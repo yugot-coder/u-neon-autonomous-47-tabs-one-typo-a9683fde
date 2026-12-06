@@ -14,6 +14,9 @@ TEXT = (
 
 OUT_PATH = "/output/entry.txt"
 
+MIN_LEN = 1
+MAX_LEN = 200
+
 
 def _validate():
     """Re-read entry.txt and fail hard if it violates the competition rules."""
@@ -29,9 +32,10 @@ def _validate():
     if len(lines) != 1:
         raise SystemExit("entry.txt must be exactly one line, found %d" % len(lines))
     line = lines[0]
-    if not 1 <= len(line) <= 200:
+    if not MIN_LEN <= len(line) <= MAX_LEN:
         raise SystemExit(
-            "entry line must be 1-200 characters, found %d" % len(line)
+            "entry line must be %d-%d characters, found %d"
+            % (MIN_LEN, MAX_LEN, len(line))
         )
 
 
